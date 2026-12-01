@@ -3,8 +3,8 @@
   "username": "doraemyon",
   "start_date": "2025-11-30",
   "end_date": "2026-12-01",
-  "total": 114,
-  "updated_at": "2026-12-01T11:36:54Z",
+  "total": 115,
+  "updated_at": "2026-12-01T11:39:47Z",
   "source": "https://github.com/users/doraemyon/contributions",
   "days": [
     {
@@ -1839,8 +1839,8 @@
     },
     {
       "date": "2026-12-01",
-      "count": 5,
-      "level": 1
+      "count": 6,
+      "level": 2
     }
   ]
 }
