@@ -242,6 +242,14 @@ def main():
         output = ROOT / relative
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(rendered, encoding="utf-8", newline="\n")
+    from render_preview import write_gif
+    write_gif(snapshot, ROOT / "assets/contributions.gif", PALETTE, color_index)
+    static = ET.fromstring(rendered)
+    for parent in static.iter():
+        for child in list(parent):
+            if child.tag == f"{{{SVG_NS}}}animate":
+                parent.remove(child)
+    (ROOT / "assets/contributions-static.svg").write_text(ET.tostring(static, encoding="unicode") + "\n", encoding="utf-8", newline="\n")
     snapshot_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Rendered {len(snapshot['days'])} days; {snapshot['total']} contributions; snapshot {snapshot['updated_at']}")
 

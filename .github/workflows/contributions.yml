@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/contributions.yml"
+      - "requirements.txt"
       - "scripts/**"
       - "tests/**"
       - "site/index.html"
@@ -30,13 +31,18 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Prepare the image renderer
+        run: |
+          python3 -m venv "$RUNNER_TEMP/contribution-glow"
+          "$RUNNER_TEMP/contribution-glow/bin/python" -m pip install --disable-pip-version-check --quiet -r requirements.txt
+          echo "$RUNNER_TEMP/contribution-glow/bin" >> "$GITHUB_PATH"
       - name: Check the generator
         run: python3 -m unittest discover -s tests -v
       - name: Read public contributions and render the calendar
         run: python3 scripts/generate_contributions.py --username "${{ github.repository_owner }}" --allow-stale
       - name: Commit updated calendar
         run: |
-          git add -- assets/contributions.svg site/contributions.svg site/contributions.json
+          git add -- assets/contributions.svg assets/contributions.gif assets/contributions-static.svg site/contributions.svg site/contributions.json
           if git diff --cached --quiet; then
             exit 0
           fi

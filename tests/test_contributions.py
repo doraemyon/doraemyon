@@ -100,6 +100,30 @@ class CalendarTests(unittest.TestCase):
         base = svg.find(".//s:g[@data-count='12']//s:rect[@class='base']", ns)
         self.assertEqual(len(list(base)), 0)
 
+    def test_gif_has_multiple_frames_without_erasing_real_activity(self):
+        from PIL import Image, ImageSequence
+        renderer_spec = importlib.util.spec_from_file_location("preview", script.parent / "render_preview.py")
+        renderer = importlib.util.module_from_spec(renderer_spec)
+        renderer_spec.loader.exec_module(renderer)
+        data = snapshot()
+        current = date.fromisoformat(data["days"][200]["date"])
+        first = date.fromisoformat(data["start_date"])
+        origin = first - timedelta(days=(first.weekday()+1) % 7)
+        active_pixel = (63 + (current-origin).days//7*16 + 6, 78 + (current.weekday()+1)%7*16 + 6)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "preview.gif"
+            renderer.write_gif(data, path, generator.PALETTE, generator.color_index, frame_count=8)
+            with Image.open(path) as image:
+                self.assertGreater(image.n_frames, 1)
+                frames = [frame.convert("RGB").copy() for frame in ImageSequence.Iterator(image)]
+                self.assertTrue(any(frame.tobytes() != frames[0].tobytes() for frame in frames[1:]))
+                self.assertEqual(len({frame.getpixel(active_pixel) for frame in frames}), 1)
+                self.assertNotEqual(frames[0].getpixel(active_pixel), renderer.rgb(renderer.BACKGROUND))
+                empty_colors = {frame.getpixel((69,84)) for frame in frames}
+                self.assertEqual(len(empty_colors), 1)
+                self.assertLess(max(next(iter(empty_colors))), 50)
+                self.assertNotEqual(next(iter(empty_colors)), renderer.rgb(renderer.BACKGROUND))
+
     def test_colors_are_stable_and_within_four_color_palette(self):
         values = [generator.color_index(str(date(2026,1,1)+timedelta(days=n))) for n in range(100)]
         self.assertEqual(set(values), {0,1,2,3})
