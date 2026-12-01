@@ -4,32 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="doraemyon's public GitHub contribution calendar, with a four-color glow.">
+  <meta name="description" content="Explore doraemyon's public GitHub contributions.">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>doraemyon · Contribution activity</title>
+  <title>Contributions · doraemyon</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./garden.js" defer></script>
+  <link rel="preload" href="./fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?design=2">
+  <script src="./garden.js?design=2" defer></script>
 </head>
 <body>
+  <header class="topbar">
+    <nav class="topbar-inner" aria-label="Main navigation">
+      <a class="brand" href="./" aria-label="Contribution Glow home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="2" fill="#7ee787"/><rect x="14" y="2" width="8" height="8" rx="2" fill="#79c0ff"/><rect x="2" y="14" width="8" height="8" rx="2" fill="#e3c26e"/><rect x="14" y="14" width="8" height="8" rx="2" fill="#e8a1c0"/></svg>
+        <span>Contribution Glow</span>
+      </a>
+      <a class="github-link" href="https://github.com/doraemyon" aria-label="View doraemyon on GitHub">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.5v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5A11.1 11.1 0 0 0 12 .9Z"/></svg>
+        <span>GitHub profile</span>
+      </a>
+    </nav>
+  </header>
   <main>
-    <header>
-      <a class="profile" href="https://github.com/doraemyon">doraemyon</a>
-      <a class="source" href="https://github.com/doraemyon/doraemyon">Source</a>
-    </header>
-    <div class="intro">
-      <div><p class="eyebrow">GITHUB ACTIVITY</p><h1>A year of contributions.</h1></div>
-      <button id="motion" class="motion" type="button" aria-pressed="true">Animation on</button>
+    <div class="page-heading">
+      <div><h1>Contributions</h1><p class="subtitle">Public activity, over the past year.</p></div>
+      <button id="motion" class="motion" type="button" aria-pressed="true">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path id="motion-icon" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/></svg>
+        <span id="motion-label">Pause animation</span>
+      </button>
     </div>
     <section class="calendar-shell" aria-label="Public contribution calendar">
       <div id="calendar" class="calendar">
-        <img src="./contributions.svg" width="960" height="244" alt="Public GitHub contributions with four-color glow">
+        <img src="./contributions.svg" width="960" height="210" alt="Public GitHub contribution calendar">
       </div>
+      <div class="calendar-meta"><span id="updated">Loading activity</span><span class="sync-label">Daily sync</span></div>
       <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
     </section>
-    <p class="hint" id="hint">Hover a day to explore. Use the arrow keys when the calendar is focused.</p>
-    <footer><span id="updated">Public GitHub activity</span><span>Real contributions. Four colors.</span></footer>
-    <noscript><p>Animation is visible above. Enable JavaScript for individual day interaction.</p></noscript>
+    <p class="mobile-hint">Swipe the calendar to see more dates.</p>
+    <p id="status" class="status" role="status" hidden></p>
+    <dl class="metrics" aria-label="Activity summary">
+      <div><dt>Active days</dt><dd id="active-days">—</dd></div>
+      <div><dt>Longest streak</dt><dd id="longest-streak">—</dd></div>
+      <div><dt>Most in a day</dt><dd><span id="peak-count">—</span><span class="metric-detail" id="peak-date"></span></dd></div>
+    </dl>
+    <footer><span>Based on public GitHub activity.</span><a href="https://github.com/doraemyon/doraemyon/tree/main/docs/contribution-glow">About this project</a></footer>
+    <noscript><p class="status">The calendar is visible above. Enable JavaScript for day details.</p></noscript>
   </main>
 </body>
 </html>

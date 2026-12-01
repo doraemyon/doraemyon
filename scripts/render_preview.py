@@ -6,8 +6,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-WIDTH, HEIGHT, SCALE = 960, 244, 2
-BACKGROUND = "#0d1410"
+WIDTH, HEIGHT, SCALE = 960, 210, 2
+BACKGROUND = "#0d1117"
 
 
 def rgb(color):
@@ -18,33 +18,34 @@ def blend(foreground, opacity, background=BACKGROUND):
     return tuple(round(a * opacity + b * (1 - opacity)) for a, b in zip(rgb(foreground), rgb(background)))
 
 
-def font(size):
-    candidates = (
-        "C:/Windows/Fonts/segoeui.ttf",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
-    )
-    for candidate in candidates:
-        if Path(candidate).is_file():
-            return ImageFont.truetype(candidate, size * SCALE)
-    return ImageFont.load_default(size=size * SCALE)
+def font(size, weight=400):
+    source = Path(__file__).resolve().parents[1] / "fonts/InterVariable.ttf"
+    face = ImageFont.truetype(str(source), size*SCALE)
+    axes = face.get_variation_axes()
+    values = []
+    for axis in axes:
+        name = axis["name"].decode("ascii", errors="ignore").lower()
+        value = weight if "weight" in name else size if "optical" in name else axis["default"]
+        values.append(max(axis["minimum"], min(axis["maximum"], value)))
+    face.set_variation_by_axes(values)
+    return face
 
 
 def write_gif(snapshot, output, palette, color_index, frame_count=48):
     backdrop = Image.new("RGBA", (WIDTH * SCALE, HEIGHT * SCALE), BACKGROUND)
     labels = ImageDraw.Draw(backdrop)
-    def text(x, y, value, size, color="#8da194", anchor="ls"):
-        labels.text((x*SCALE, y*SCALE), value, fill=color, font=font(size), anchor=anchor)
+    def text(x, y, value, size, color="#9198a1", anchor="ls", weight=400):
+        labels.text((x*SCALE, y*SCALE), value, fill=color, font=font(size,weight), anchor=anchor)
 
-    text(26, 32, f"{snapshot['total']:,} contributions in the last year", 17, "#e7eee9")
-    text(934, 32, snapshot["username"], 13, "#91a599", "rs")
-    for weekday, label in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
-        text(25, 78 + weekday*16 + 10, label, 10)
-    text(26, 220, "Public GitHub activity", 11)
-    text(934, 220, "Glow", 11, anchor="rs")
-    for index, color in enumerate(palette):
-        x = 804 + index*18
-        labels.rounded_rectangle((x*SCALE, 209*SCALE, (x+10)*SCALE, 219*SCALE), radius=2*SCALE, fill=color)
+    number = f"{snapshot['total']:,}"
+    text(26,33,number,22,"#f0f3f6",weight=600)
+    suffix_x = 26 + labels.textlength(number,font=font(22,600))/SCALE + 8
+    text(suffix_x,33,"contributions",14)
+    first_date = date.fromisoformat(snapshot["start_date"])
+    last_date = date.fromisoformat(snapshot["end_date"])
+    text(934,31,f"{first_date.strftime('%b %Y')} – {last_date.strftime('%b %Y')}",12,anchor="rs")
+    for weekday,label in [(1,"Mon"),(3,"Wed"),(5,"Fri")]:
+        text(25,78+weekday*16+10,label,10)
 
     cells = Image.new("RGBA", backdrop.size, (0, 0, 0, 0))
     squares = ImageDraw.Draw(cells)
@@ -61,10 +62,10 @@ def write_gif(snapshot, output, palette, color_index, frame_count=48):
         if row == 0 and month_key != last_month and (current-first).days <= len(snapshot["days"])-10 and (week > 0 or current.day <= 7):
             text(x, 63, current.strftime("%b"), 11)
             last_month = month_key
-        fill = rgb("#1f2a22")
+        fill = rgb("#20262e")
         if day["count"]:
             hue = palette[color_index(day["date"])]
-            strength = min(1, .66+.085*day["level"])
+            strength = min(1, .7+.075*day["level"])
             fill = blend(hue, strength)
             digest = hashlib.sha256(day["date"].encode("ascii")).digest()
             active.append((x, y, hue, digest[1]/255, 1 + digest[2] % 2))
@@ -73,13 +74,13 @@ def write_gif(snapshot, output, palette, color_index, frame_count=48):
     pad, side = 12, 36
     mask = Image.new("L", (side*SCALE, side*SCALE))
     ImageDraw.Draw(mask).rounded_rectangle((pad*SCALE, pad*SCALE, (pad+12)*SCALE-1, (pad+12)*SCALE-1), radius=2.5*SCALE, fill=255)
-    mask = mask.filter(ImageFilter.GaussianBlur(2.6*SCALE))
-    palette_values = [rgb(BACKGROUND), rgb("#1f2a22"), rgb("#e7eee9"), rgb("#8da194"), rgb("#91a599")]
+    mask = mask.filter(ImageFilter.GaussianBlur(2.2*SCALE))
+    palette_values = [rgb(BACKGROUND), rgb("#20262e"), rgb("#f0f3f6"), rgb("#9198a1")]
     for color in palette:
         palette_values.extend(blend(color, i/31) for i in range(32))
-        palette_values.extend(blend(color, min(1, .66+.085*level)) for level in range(1,5))
-    palette_values.extend(blend("#e7eee9", i/20) for i in range(21))
-    palette_values.extend(blend("#8da194", i/16) for i in range(17))
+        palette_values.extend(blend(color, min(1, .7+.075*level)) for level in range(1,5))
+    palette_values.extend(blend("#f0f3f6", i/64) for i in range(65))
+    palette_values.extend(blend("#9198a1", i/16) for i in range(17))
     color_table = [channel for color in palette_values for channel in color]
     color_table.extend([0]*(768-len(color_table)))
     fixed_palette = Image.new("P", (1,1))
@@ -88,7 +89,7 @@ def write_gif(snapshot, output, palette, color_index, frame_count=48):
     for frame_number in range(frame_count):
         frame = backdrop.copy()
         for x, y, hue, phase, cycles in active:
-            amplitude = .35+.6*(1-math.cos(2*math.pi*(frame_number/frame_count*cycles+phase)))/2
+            amplitude = .3+.55*(1-math.cos(2*math.pi*(frame_number/frame_count*cycles+phase)))/2
             glow = Image.new("RGBA", mask.size, rgb(hue)+(0,))
             glow.putalpha(mask.point(lambda value: min(255, round(value*amplitude*1.5))))
             frame.alpha_composite(glow, ((x-pad)*SCALE, (y-pad)*SCALE))
