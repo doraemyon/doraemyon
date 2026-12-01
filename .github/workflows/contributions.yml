@@ -1,0 +1,65 @@
+name: Update contribution glow
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/contributions.yml"
+      - "scripts/**"
+      - "tests/**"
+      - "site/index.html"
+      - "site/styles.css"
+      - "site/garden.js"
+      - "site/favicon.svg"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: contribution-glow
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the generator
+        run: python3 -m unittest discover -s tests -v
+      - name: Read public contributions and render the calendar
+        run: python3 scripts/generate_contributions.py --username "${{ github.repository_owner }}" --allow-stale
+      - name: Commit updated calendar
+        run: |
+          git add -- assets/contributions.svg site/contributions.svg site/contributions.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public contribution glow"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+  deploy:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Deploy interactive calendar
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

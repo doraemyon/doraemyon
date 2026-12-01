@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="doraemyon's public GitHub contribution calendar, with a four-color glow.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>doraemyon · Contribution activity</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./garden.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="profile" href="https://github.com/doraemyon">doraemyon</a>
+      <a class="source" href="https://github.com/doraemyon/doraemyon">Source</a>
+    </header>
+    <div class="intro">
+      <div><p class="eyebrow">GITHUB ACTIVITY</p><h1>A year of contributions.</h1></div>
+      <button id="motion" class="motion" type="button" aria-pressed="true">Animation on</button>
+    </div>
+    <section class="calendar-shell" aria-label="Public contribution calendar">
+      <div id="calendar" class="calendar">
+        <img src="./contributions.svg" width="960" height="244" alt="Public GitHub contributions with four-color glow">
+      </div>
+      <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+    </section>
+    <p class="hint" id="hint">Hover a day to explore. Use the arrow keys when the calendar is focused.</p>
+    <footer><span id="updated">Public GitHub activity</span><span>Real contributions. Four colors.</span></footer>
+    <noscript><p>Animation is visible above. Enable JavaScript for individual day interaction.</p></noscript>
+  </main>
+</body>
+</html>
