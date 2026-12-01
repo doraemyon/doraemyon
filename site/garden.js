@@ -7,7 +7,13 @@ let motionEnabled = !reduced.matches;
 let days = [];
 
 function setMotion() {
-  holder.dataset.paused = String(!motionEnabled || document.hidden);
+  const paused = !motionEnabled || document.hidden;
+  holder.dataset.paused = String(paused);
+  const svg = holder.querySelector("svg");
+  if (svg) {
+    if (paused) svg.pauseAnimations();
+    else svg.unpauseAnimations();
+  }
   motion.setAttribute("aria-pressed", String(motionEnabled));
   motion.textContent = motionEnabled ? "Animation on" : "Animation off";
 }
@@ -49,6 +55,7 @@ async function mountCalendar() {
   const svg = document.importNode(source, true);
   svg.setAttribute("role", "group");
   holder.replaceChildren(svg);
+  setMotion();
   days = [...svg.querySelectorAll(".day")];
   days.forEach((day, index) => {
     day.setAttribute("role", "button");

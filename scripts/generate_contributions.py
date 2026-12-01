@@ -165,15 +165,14 @@ def render_svg(snapshot):
     node(svg, "style").text = """
       text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
       .cell { transform-box: fill-box; transform-origin: center; transition: transform .35s ease; }
-      .spark { animation: contribution-shimmer var(--duration,3s) ease-in-out var(--delay,0s) infinite; }
+      .spark { opacity: .6; }
       .day { outline: none; cursor: default; }
       .day:hover .cell, .day:focus .cell { transform: scale(1.28); }
-      .day:hover .spark, .day:focus .spark { animation-play-state: paused; opacity: 1; }
+      .day:hover .spark, .day:focus .spark { opacity: 1 !important; }
       .day:focus .base { stroke: #e2f3e7; stroke-width: 1; }
       .day[data-count="0"]:hover .base { stroke: #58725f; stroke-width: 1; }
-      @keyframes contribution-shimmer { 0%,100% { opacity: .35; } 50% { opacity: .95; } }
       @media (prefers-reduced-motion: reduce) {
-        .spark { animation: none; opacity: .5; }
+        .spark { opacity: .5 !important; }
         .cell { transition: none; }
         .day:hover .cell, .day:focus .cell { transform: none; }
       }
@@ -216,7 +215,8 @@ def render_svg(snapshot):
             color = PALETTE[index]
             digest = hashlib.sha256(day["date"].encode("ascii")).digest()
             duration, delay = 2.2 + digest[1] / 110, -digest[2] / 40
-            halo = node(cell_group, "g", **{"class": "spark", "style": f"--duration:{duration:.2f}s;--delay:{delay:.2f}s", "opacity": ".6"})
+            halo = node(cell_group, "g", **{"class": "spark", "opacity": ".6"})
+            node(halo, "animate", attributeName="opacity", values=".35;.95;.35", dur=f"{duration:.2f}s", begin=f"{delay:.2f}s", repeatCount="indefinite", calcMode="spline", keyTimes="0;0.5;1", keySplines=".42 0 .58 1;.42 0 .58 1")
             node(halo, "rect", width=square, height=square, rx="2.5", fill=color, filter=f"url(#halo-{index})")
             opacity = min(1, .66 + .085 * day["level"])
         node(cell_group, "rect", width=square, height=square, rx="2.5", fill=color,

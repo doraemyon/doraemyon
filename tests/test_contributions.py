@@ -89,6 +89,17 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(len(active.findall(".//s:g[@class='spark']", namespace)), 1)
         self.assertNotIn("script", [node.tag.split("}")[-1] for node in svg.iter()])
 
+    def test_readme_image_has_native_opacity_animation_and_a_static_base(self):
+        svg = ET.fromstring(generator.render_svg(snapshot()))
+        ns = {"s": generator.SVG_NS}
+        halo = svg.find(".//s:g[@class='spark']", ns)
+        animation = halo.find("s:animate", ns)
+        self.assertEqual(animation.attrib["attributeName"], "opacity")
+        self.assertEqual(animation.attrib["repeatCount"], "indefinite")
+        self.assertNotIn("0", animation.attrib["values"].split(";"))
+        base = svg.find(".//s:g[@data-count='12']//s:rect[@class='base']", ns)
+        self.assertEqual(len(list(base)), 0)
+
     def test_colors_are_stable_and_within_four_color_palette(self):
         values = [generator.color_index(str(date(2026,1,1)+timedelta(days=n))) for n in range(100)]
         self.assertEqual(set(values), {0,1,2,3})
