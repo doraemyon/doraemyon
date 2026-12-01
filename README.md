@@ -1,12 +1,24 @@
 # Hi there 🖐️
 
-```text
+```bash
        __                                                
   ____/ /___  _________ ____  ____ ___  __  ______  ____ 
  / __  / __ \/ ___/ __ `/ _ \/ __ `__ \/ / / / __ \/ __ \
 / /_/ / /_/ / /  / /_/ /  __/ / / / / / /_/ / /_/ / / / /
 \__,_/\____/_/   \__,_/\___/_/ /_/ /_/\__, /\____/_/ /_/ 
                                      /____/
+doraemyon@localhost:~$ whoami
+SOCanalyst
+
+doraemyon@localhost:~$ ls ~/interests
+automation/  cloud/  infrastructure/  network/  security/
+
+doraemyon@localhost:~$ cat ~/.profile
+ROLE="SOC Analyst"
+FOCUS="Security Operations · Threat Detection · Automation"
+SHELL="/bin/bash"
+
+doraemyon@localhost:~$ █
 ```
 
 <!-- contribution-glow:start -->
