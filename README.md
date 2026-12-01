@@ -1,10 +1,13 @@
-#        __                                                
+# Hi there 🖐️
+
+       __                                                
   ____/ /___  _________ ____  ____ ___  __  ______  ____ 
  / __  / __ \/ ___/ __ `/ _ \/ __ `__ \/ / / / __ \/ __ \
 / /_/ / /_/ / /  / /_/ /  __/ / / / / / /_/ / /_/ / / / /
 \__,_/\____/_/   \__,_/\___/_/ /_/ /_/\__, /\____/_/ /_/ 
                                      /____/              
 
+                                     
 <!-- contribution-glow:start -->
 <a href="https://doraemyon.github.io/doraemyon/">
   <img alt="Public GitHub contribution calendar" src="assets/contributions.svg?design=2" width="960">
