@@ -1,4 +1,4 @@
-# doraemyon
+# れい様のGithub
 
 <!-- contribution-glow:start -->
 <a href="https://doraemyon.github.io/doraemyon/">
