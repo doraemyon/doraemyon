@@ -1,4 +1,4 @@
-# About Me
+# Hi there! 🖐️
 
 <!-- contribution-glow:start -->
 <a href="https://doraemyon.github.io/doraemyon/">
