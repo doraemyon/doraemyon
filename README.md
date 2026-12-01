@@ -7,18 +7,19 @@
 / /_/ / /_/ / /  / /_/ /  __/ / / / / / /_/ / /_/ / / / /
 \__,_/\____/_/   \__,_/\___/_/ /_/ /_/\__, /\____/_/ /_/ 
                                      /____/
-doraemyon@localhost:~$ whoami
+
+doraemyon@github:~$ whoami
 SOCanalyst
 
-doraemyon@localhost:~$ ls ~/interests
+doraemyon@github:~$ ls ~/interests
 automation/  cloud/  infrastructure/  network/  security/
 
-doraemyon@localhost:~$ cat ~/.profile
+doraemyon@github:~$ cat ~/.profile
 ROLE="SOC Analyst"
 FOCUS="Security Operations · Threat Detection · Automation"
 SHELL="/bin/bash"
 
-doraemyon@localhost:~$ █
+doraemyon@github:~$ █
 ```
 
 <!-- contribution-glow:start -->
