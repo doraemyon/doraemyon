@@ -106,8 +106,11 @@ def fetch_contributions(username):
     raise RuntimeError(f"Public contributions could not be refreshed: {last_error}")
 
 
-def color_index(day):
-    return hashlib.sha256(day.encode("ascii")).digest()[0] % len(PALETTE)
+def color_index(level):
+    """Keep GitHub's four contribution intensity levels in their original order."""
+    if type(level) is not int or not 1 <= level <= len(PALETTE):
+        raise ValueError("An active contribution level must be between 1 and 4.")
+    return level - 1
 
 
 def validate_snapshot(snapshot, username):
@@ -152,7 +155,7 @@ def render_svg(snapshot):
     first = date.fromisoformat(days[0]["date"])
     last = date.fromisoformat(days[-1]["date"])
     origin = first - timedelta(days=(first.weekday() + 1) % 7)
-    width, height, x0, y0, pitch, square = 960, 210, 63, 78, 16, 12
+    width, height, x0, y0, pitch, square = 960, 228, 63, 78, 16, 12
     def node(parent, tag, **attributes):
         return ET.SubElement(parent, f"{{{SVG_NS}}}{tag}", {key: str(value) for key, value in attributes.items()})
     svg = ET.Element(f"{{{SVG_NS}}}svg", {
@@ -189,7 +192,7 @@ def render_svg(snapshot):
     for index, _ in enumerate(PALETTE):
         glow = node(definitions, "filter", id=f"halo-{index}", x="-200%", y="-200%", width="500%", height="500%")
         glow.set("color-interpolation-filters", "sRGB")
-        node(glow, "feGaussianBlur", stdDeviation="2.2", result="bloom")
+        node(glow, "feGaussianBlur", stdDeviation="2.5", result="bloom")
         merge = node(glow, "feMerge")
         node(merge, "feMergeNode", **{"in": "bloom"})
         node(merge, "feMergeNode", **{"in": "SourceGraphic"})
@@ -219,17 +222,22 @@ def render_svg(snapshot):
         cell_group = node(group, "g", **{"class": "cell"})
         color, opacity = "#20262e", 1
         if day["count"]:
-            index = color_index(day["date"])
+            index = color_index(day["level"])
             color = PALETTE[index]
             digest = hashlib.sha256(day["date"].encode("ascii")).digest()
-            duration, delay = 2.8 + digest[1] / 140, -digest[2] / 40
+            duration, delay = 1.8 + digest[1] / 200, -digest[2] / 40
             halo = node(cell_group, "g", **{"class": "spark", "opacity": ".55"})
-            node(halo, "animate", attributeName="opacity", values=".3;.85;.3", dur=f"{duration:.2f}s", begin=f"{delay:.2f}s",
+            node(halo, "animate", attributeName="opacity", values=".4;.98;.4", dur=f"{duration:.2f}s", begin=f"{delay:.2f}s",
                  repeatCount="indefinite", calcMode="spline", keyTimes="0;0.5;1", keySplines=".42 0 .58 1;.42 0 .58 1")
             node(halo, "rect", width=square, height=square, rx="2.5", fill=color, filter=f"url(#halo-{index})")
-            opacity = min(1, .7 + .075 * day["level"])
+            opacity = 1
         node(cell_group, "rect", width=square, height=square, rx="2.5", fill=color,
              **{"class": "base", "fill-opacity": f"{opacity:.3f}"})
+    legend = node(svg, "g", **{"class": "calendar-legend", "aria-label": "Increasing contributions: green, blue, yellow, pink"})
+    node(legend, "text", x="780", y="214", fill="#9198a1", **{"font-size": "11"}).text = "Less"
+    for index, color in enumerate(("#20262e",) + PALETTE):
+        node(legend, "rect", x=816 + index * 16, y="203", width="12", height="12", rx="2.5", fill=color)
+    node(legend, "text", x="904", y="214", fill="#9198a1", **{"font-size": "11"}).text = "More"
     return ET.tostring(svg, encoding="unicode", xml_declaration=False) + "\n"
 
 

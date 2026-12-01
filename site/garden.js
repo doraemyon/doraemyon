@@ -104,7 +104,7 @@ async function mountCalendar() {
     });
   });
   showSummary();
-  if (matchMedia("(max-width: 600px)").matches) holder.scrollLeft = holder.scrollWidth;
+  if (holder.scrollWidth > holder.clientWidth) holder.scrollLeft = holder.scrollWidth;
   document.querySelector("#updated").textContent = "Updated " +
     new Date(svg.dataset.updated).toLocaleString("en-GB", { timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short" }) + " KST";
   holder.addEventListener("scroll", hideDay, { passive: true });

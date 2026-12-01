@@ -124,10 +124,32 @@ class CalendarTests(unittest.TestCase):
                 self.assertLess(max(next(iter(empty_colors))), 50)
                 self.assertNotEqual(next(iter(empty_colors)), renderer.rgb(renderer.BACKGROUND))
 
-    def test_colors_are_stable_and_within_four_color_palette(self):
-        values = [generator.color_index(str(date(2026,1,1)+timedelta(days=n))) for n in range(100)]
-        self.assertEqual(set(values), {0,1,2,3})
-        self.assertEqual(generator.color_index("2026-12-01"), generator.color_index("2026-12-01"))
+    def test_colors_follow_github_contribution_levels_in_order(self):
+        expected = ["#7ee787", "#79c0ff", "#e3c26e", "#e8a1c0"]
+        self.assertEqual([generator.PALETTE[generator.color_index(level)] for level in range(1,5)], expected)
+        for invalid in (0, 5, -1, True, "2026-12-01"):
+            with self.assertRaises(ValueError):
+                generator.color_index(invalid)
+
+    def test_rendered_days_use_contribution_intensity_instead_of_date(self):
+        data = snapshot()
+        for index, count in enumerate((1,4,11,23)):
+            data["days"][index].update(count=count, level=index+1)
+        data["days"][10].update(count=2, level=1)
+        data["total"] = sum(day["count"] for day in data["days"])
+        svg = ET.fromstring(generator.render_svg(data))
+        ns = {"s": generator.SVG_NS}
+        for index, expected in enumerate(("#7ee787", "#79c0ff", "#e3c26e", "#e8a1c0")):
+            day = svg.find(f".//s:g[@data-date='{data['days'][index]['date']}']", ns)
+            base = day.find(".//s:rect[@class='base']", ns)
+            self.assertEqual(base.attrib["fill"], expected)
+            self.assertEqual(float(base.attrib["fill-opacity"]), 1)
+        same_level = svg.find(f".//s:g[@data-date='{data['days'][10]['date']}']//s:rect[@class='base']", ns)
+        self.assertEqual(same_level.attrib["fill"], "#7ee787")
+        empty = svg.find(f".//s:g[@data-date='{data['days'][4]['date']}']//s:rect[@class='base']", ns)
+        self.assertEqual(empty.attrib["fill"], "#20262e")
+        legend = svg.find(".//s:g[@class='calendar-legend']", ns)
+        self.assertEqual([item.attrib["fill"] for item in legend.findall("s:rect", ns)], ["#20262e", "#7ee787", "#79c0ff", "#e3c26e", "#e8a1c0"])
 
 
 if __name__ == "__main__":
