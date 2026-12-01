@@ -8,14 +8,14 @@
 \__,_/\____/_/   \__,_/\___/_/ /_/ /_/\__, /\____/_/ /_/ 
                                      /____/
 
-doraemyon@github:~$ whoami
-doraemyon
+doraemyon@github:~$ getent passwd $(whoami) | cut -d: -f5
+soc-analyst
 
 doraemyon@github:~$ ls ~/interests
 automation/  cloud/  infrastructure/  network/  security/
 
 doraemyon@github:~$ cat ~/.profile
-ROLE="SOC Analyst"
+ROLE="soc-analyst"
 FOCUS="Security Operations · Threat Detection · Automation"
 SHELL="/bin/bash"
 
