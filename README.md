@@ -9,7 +9,7 @@
                                      /____/
 
 doraemyon@github:~$ whoami
-SOCanalyst
+doraemyon
 
 doraemyon@github:~$ ls ~/interests
 automation/  cloud/  infrastructure/  network/  security/
