@@ -1,4 +1,4 @@
-# Hi there 🖐️
+# Hi there <img src="./assets/waving-hand.gif" width="35" alt="waving hand">
 
 ```bash
        __                                                
