@@ -1,4 +1,4 @@
-# Hi there <img src="./assets/waving-hand.gif" width="35" alt="waving hand">
+# Hi there <img src="./assets/waving-hand.gif" width="35" align="bottom" alt="waving hand">
 
 ```bash
        __                                                
