@@ -55,6 +55,27 @@ class ThemeTests(unittest.TestCase):
             self.assertEqual(len({frame.getpixel(pixel) for frame in frames}), 1)
             self.assertNotEqual(frames[0].getpixel(pixel), (255, 255, 255))
 
+    def test_profile_theme_markers_target_links_instead_of_image_sources(self):
+        from html.parser import HTMLParser
+        class LinkedImages(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.href = ""
+                self.images = {}
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag == "a":
+                    self.href = attrs.get("href", "")
+                elif tag == "img" and "#gh-" in self.href:
+                    self.images[self.href.rsplit("#", 1)[1]] = attrs["src"]
+            def handle_endtag(self, tag):
+                if tag == "a":
+                    self.href = ""
+        parser = LinkedImages()
+        parser.feed((ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertIn("contributions.svg", parser.images["gh-dark-mode-only"])
+        self.assertIn("contributions-light.svg", parser.images["gh-light-mode-only"])
+
     def test_unknown_themes_are_rejected(self):
         with self.assertRaises(ValueError):
             generator.render_svg(snapshot(), "unknown")

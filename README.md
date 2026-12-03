@@ -23,9 +23,11 @@ doraemyon@github:~$ █
 ```
 
 <!-- contribution-glow:start -->
-<a href="https://doraemyon.github.io/doraemyon/">
-  <img alt="Public GitHub contribution calendar" src="assets/contributions.svg?design=4#gh-dark-mode-only" width="960">
-  <img alt="Public GitHub contribution calendar" src="assets/contributions-light.svg?design=4#gh-light-mode-only" width="960">
+<a href="https://doraemyon.github.io/doraemyon/#gh-dark-mode-only">
+  <img alt="Public GitHub contribution calendar" src="assets/contributions.svg?design=4" width="960">
+</a>
+<a href="https://doraemyon.github.io/doraemyon/#gh-light-mode-only">
+  <img alt="Public GitHub contribution calendar" src="assets/contributions-light.svg?design=4" width="960">
 </a>
 
 <sub>[Explore activity](https://doraemyon.github.io/doraemyon/) · [Contribution Glow](Contribution-Glow.md)</sub>
