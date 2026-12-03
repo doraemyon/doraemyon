@@ -1,4 +1,8 @@
-<a href="https://www.youtube.com/watch?v=L_vrDEBzd_M"><img src="https://github-readme-music.vercel.app/card/c_k318a8D17aXX7fCC.svg" alt="あかねさす頃 — ずっと真夜中でいいのに。" width="350" /></a>
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=L_vrDEBzd_M">
+    <img src="https://github-readme-music.vercel.app/card/c_k318a8D17aXX7fCC.svg" alt="あかねさす頃 — ずっと真夜中でいいのに。" width="350" />
+  </a>
+</p>
 # Hi there <img src="./assets/waving-hand.gif" width="35" align="bottom" alt="waving hand">
 
 ```bash
