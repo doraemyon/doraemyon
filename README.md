@@ -1,3 +1,4 @@
+<a href="https://www.youtube.com/watch?v=L_vrDEBzd_M"><img src="https://github-readme-music.vercel.app/card/c_k318a8D17aXX7fCC.svg" alt="あかねさす頃 — ずっと真夜中でいいのに。" width="460" /></a>
 # Hi there <img src="./assets/waving-hand.gif" width="35" align="bottom" alt="waving hand">
 
 ```bash
@@ -32,5 +33,3 @@ doraemyon@github:~$ █
 
 <sub>[Explore activity](https://doraemyon.github.io/doraemyon/) · [Contribution Glow](Contribution-Glow.md)</sub>
 <!-- contribution-glow:end -->
-
-<a href="https://www.youtube.com/watch?v=L_vrDEBzd_M"><img src="https://github-readme-music.vercel.app/card/c_Wmr2gxhbOSV67VYE.svg" alt="あかねさす頃 — ずっと真夜中でいいのに。" width="260" /></a>
