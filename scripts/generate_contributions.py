@@ -144,7 +144,7 @@ def refresh_snapshot(username, snapshot_path, allow_stale=False):
         return snapshot
 
 
-def render_svg(snapshot):
+def render_svg(snapshot, theme="dark"):
     validate_snapshot(snapshot, snapshot["username"])
     username = snapshot["username"]
     if not LOGIN.fullmatch(username):
@@ -238,6 +238,8 @@ def render_svg(snapshot):
     for index, color in enumerate(("#20262e",) + PALETTE):
         node(legend, "rect", x=816 + index * 16, y="203", width="12", height="12", rx="2.5", fill=color)
     node(legend, "text", x="904", y="214", fill="#9198a1", **{"font-size": "11"}).text = "More"
+    from themes import apply_svg_theme
+    apply_svg_theme(svg, theme, PALETTE)
     return ET.tostring(svg, encoding="unicode", xml_declaration=False) + "\n"
 
 
@@ -250,19 +252,21 @@ def main():
         parser.error("Invalid GitHub username.")
     snapshot_path = ROOT / "site/contributions.json"
     snapshot = refresh_snapshot(arguments.username, snapshot_path, arguments.allow_stale)
-    rendered = render_svg(snapshot)
-    for relative in ("assets/contributions.svg", "site/contributions.svg"):
-        output = ROOT / relative
-        output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(rendered, encoding="utf-8", newline="\n")
     from render_preview import write_gif
-    write_gif(snapshot, ROOT / "assets/contributions.gif", PALETTE, color_index)
-    static = ET.fromstring(rendered)
-    for parent in static.iter():
-        for child in list(parent):
-            if child.tag == f"{{{SVG_NS}}}animate":
-                parent.remove(child)
-    (ROOT / "assets/contributions-static.svg").write_text(ET.tostring(static, encoding="unicode") + "\n", encoding="utf-8", newline="\n")
+    assets = ROOT / "assets"
+    assets.mkdir(parents=True, exist_ok=True)
+    for theme, suffix in (("dark", ""), ("light", "-light")):
+        rendered = render_svg(snapshot, theme)
+        (assets / f"contributions{suffix}.svg").write_text(rendered, encoding="utf-8", newline="\n")
+        write_gif(snapshot, assets / f"contributions{suffix}.gif", PALETTE, color_index, theme=theme)
+        static = ET.fromstring(rendered)
+        for parent in static.iter():
+            for child in list(parent):
+                if child.tag == f"{{{SVG_NS}}}animate":
+                    parent.remove(child)
+        (assets / f"contributions{suffix}-static.svg").write_text(
+            ET.tostring(static, encoding="unicode") + "\n", encoding="utf-8", newline="\n")
+    (ROOT / "site/contributions.svg").write_text(render_svg(snapshot, "auto"), encoding="utf-8", newline="\n")
     snapshot_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"Rendered {len(snapshot['days'])} days; {snapshot['total']} contributions; snapshot {snapshot['updated_at']}")
 

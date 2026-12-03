@@ -3,11 +3,13 @@ import importlib.util
 import json
 from pathlib import Path
 import tempfile
+import sys
 import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
 script = Path(__file__).resolve().parents[1] / "scripts/generate_contributions.py"
+sys.path.insert(0, str(script.parent))
 spec = importlib.util.spec_from_file_location("contribution_generator", script)
 generator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(generator)
