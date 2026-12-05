@@ -36,5 +36,5 @@ doraemyon@github:~$ █
   <img alt="Public GitHub contribution calendar" src="assets/contributions-light.svg?design=4" width="960">
 </a>
 
-<sub>[Explore activity](https://doraemyon.github.io/doraemyon/) · [Contribution Glow](Contribution-Glow.md)</sub>
+<sub>[Explore activity](https://doraemyon.github.io/doraemyon/) · [Contribution Glow](https://github.com/doraemyon/contribution-glow)</sub>
 <!-- contribution-glow:end -->
