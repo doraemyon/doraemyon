@@ -65,7 +65,8 @@ def write_gif(snapshot, output, palette, color_index, frame_count=48, *, theme="
     origin = first - timedelta(days=(first.weekday()+1) % 7)
     last_month = None
     active = []
-    for day in snapshot["days"]:
+    from generate_contributions import calendar_days
+    for day in calendar_days(snapshot):
         current = date.fromisoformat(day["date"])
         week = (current-origin).days // 7
         row = (current.weekday()+1) % 7

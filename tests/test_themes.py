@@ -16,7 +16,7 @@ class ThemeTests(unittest.TestCase):
     def test_both_fixed_themes_and_auto_keep_identical_contributions(self):
         views = [ET.fromstring(generator.render_svg(snapshot(), theme)) for theme in ("dark", "light", "auto")]
         ns = {"s": generator.SVG_NS}
-        expected = [(day["date"], str(day["count"]), str(day["level"])) for day in snapshot()["days"]]
+        expected = [(day["date"], str(day["count"]), str(day["level"])) for day in generator.calendar_days(snapshot())]
         for view in views:
             actual = [(day.attrib["data-date"], day.attrib["data-count"], day.attrib["data-level"])
                       for day in view.findall(".//s:g[@class='day']", ns)]

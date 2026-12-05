@@ -41,6 +41,27 @@ def snapshot():
 
 
 class CalendarTests(unittest.TestCase):
+    def test_final_week_is_completed_without_changing_source_data(self):
+        for last in (date(2026, 12, 5) - timedelta(days=i) for i in range(7)):
+            data = snapshot()
+            data["days"] = [day for day in data["days"] if day["date"] <= last.isoformat()]
+            # Extend the fixture to each weekday of the same week.
+            current = date.fromisoformat(data["days"][-1]["date"])
+            while current < last:
+                current += timedelta(days=1)
+                data["days"].append(dict(date=current.isoformat(), count=0, level=0))
+            data["end_date"] = last.isoformat()
+            before = json.dumps(data, sort_keys=True)
+            rendered = generator.calendar_days(data)
+            self.assertEqual(rendered[-1]["date"], "2026-12-05")
+            self.assertEqual(sum(day["count"] for day in rendered), data["total"])
+            self.assertEqual(json.dumps(data, sort_keys=True), before)
+            placeholders = rendered[len(data["days"]):]
+            self.assertTrue(all(day["placeholder"] and day["count"] == day["level"] == 0 for day in placeholders))
+            svg = ET.fromstring(generator.render_svg(data))
+            ns = {"s": generator.SVG_NS}
+            self.assertEqual(len(svg.findall(".//s:g[@data-placeholder='true']", ns)), len(placeholders))
+
     def test_reads_actual_counts_and_sorts_days(self):
         days = generator.parse_contributions(fixture_html())
         self.assertEqual(len(days), 367)
@@ -84,7 +105,7 @@ class CalendarTests(unittest.TestCase):
         svg = ET.fromstring(generator.render_svg(snapshot()))
         namespace = {"s": generator.SVG_NS}
         days = svg.findall(".//s:g[@class='day']", namespace)
-        self.assertEqual(len(days), 367)
+        self.assertEqual(len(days), 371)
         active = next(day for day in days if day.attrib["data-count"] == "12")
         base = active.find(".//s:rect[@class='base']", namespace)
         self.assertGreater(float(base.attrib["fill-opacity"]), 0.7)

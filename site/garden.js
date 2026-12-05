@@ -33,6 +33,7 @@ function readableDate(value, compact = false) {
     : { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" });
 }
 function describe(day) {
+  if (day.dataset.placeholder === "true") return "Activity not yet available for " + readableDate(day.dataset.date);
   const count = Number(day.dataset.count);
   const label = count === 0 ? "No contributions"
     : count.toLocaleString("en-US") + (count === 1 ? " contribution" : " contributions");
@@ -53,6 +54,7 @@ function hideDay() { tooltip.hidden = true; }
 function showSummary() {
   let active = 0, longest = 0, streak = 0, peak = null;
   for (const day of days) {
+    if (day.dataset.placeholder === "true") continue;
     const count = Number(day.dataset.count);
     if (count > 0) { active++; streak++; longest = Math.max(longest, streak); }
     else streak = 0;

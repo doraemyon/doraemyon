@@ -144,6 +144,16 @@ def refresh_snapshot(username, snapshot_path, allow_stale=False):
         return snapshot
 
 
+def calendar_days(snapshot):
+    """Complete the final Sunday–Saturday column without inventing activity."""
+    days = list(snapshot["days"])
+    last = date.fromisoformat(days[-1]["date"])
+    for offset in range(1, 7 - (last.weekday() + 1) % 7):
+        days.append({"date": (last + timedelta(days=offset)).isoformat(),
+                     "count": 0, "level": 0, "placeholder": True})
+    return days
+
+
 def render_svg(snapshot, theme="dark"):
     validate_snapshot(snapshot, snapshot["username"])
     username = snapshot["username"]
@@ -151,7 +161,7 @@ def render_svg(snapshot, theme="dark"):
         raise ValueError("Invalid GitHub username.")
     from base64 import b64encode
     font_data = b64encode((ROOT / "site/fonts/inter.woff2").read_bytes()).decode("ascii")
-    days = snapshot["days"]
+    days = calendar_days(snapshot)
     first = date.fromisoformat(days[0]["date"])
     last = date.fromisoformat(days[-1]["date"])
     origin = first - timedelta(days=(first.weekday() + 1) % 7)
@@ -217,8 +227,11 @@ def render_svg(snapshot, theme="dark"):
             last_month = month_key
         group = node(svg, "g", **{"class": "day", "data-date": day["date"], "data-count": day["count"],
                                   "data-level": day["level"], "transform": f"translate({x} {y})"})
+        if day.get("placeholder"):
+            group.set("data-placeholder", "true")
         label = "No contributions" if day["count"] == 0 else f"{day['count']:,} contribution" + ("s" if day["count"] != 1 else "")
-        node(group, "title").text = f"{label} on {day['date']}"
+        node(group, "title").text = (f"Activity not yet available for {day['date']}"
+                                    if day.get("placeholder") else f"{label} on {day['date']}")
         cell_group = node(group, "g", **{"class": "cell"})
         color, opacity = "#20262e", 1
         if day["count"]:
