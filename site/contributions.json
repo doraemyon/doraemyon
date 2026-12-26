@@ -2,9 +2,9 @@
   "version": 1,
   "username": "doraemyon",
   "start_date": "2025-12-21",
-  "end_date": "2026-12-25",
+  "end_date": "2026-12-26",
   "total": 212,
-  "updated_at": "2026-12-25T06:06:59Z",
+  "updated_at": "2026-12-26T05:57:36Z",
   "source": "https://github.com/users/doraemyon/contributions",
   "days": [
     {
@@ -1854,6 +1854,11 @@
     },
     {
       "date": "2026-12-25",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-12-26",
       "count": 0,
       "level": 0
     }
