@@ -1,47 +1,12 @@
 {
   "version": 1,
   "username": "doraemyon",
-  "start_date": "2025-12-21",
-  "end_date": "2026-12-26",
-  "total": 212,
-  "updated_at": "2026-12-26T05:57:36Z",
+  "start_date": "2025-12-28",
+  "end_date": "2026-12-27",
+  "total": 213,
+  "updated_at": "2026-12-27T05:50:16Z",
   "source": "https://github.com/users/doraemyon/contributions",
   "days": [
-    {
-      "date": "2025-12-21",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-22",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-23",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-24",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-25",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-26",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-12-27",
-      "count": 0,
-      "level": 0
-    },
     {
       "date": "2025-12-28",
       "count": 0,
@@ -1861,6 +1826,11 @@
       "date": "2026-12-26",
       "count": 0,
       "level": 0
+    },
+    {
+      "date": "2026-12-27",
+      "count": 1,
+      "level": 1
     }
   ]
 }
